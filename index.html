@@ -13,13 +13,13 @@
 body {
     margin: 0;
     font-family: Georgia, serif;
-    background: linear-gradient(135deg, #ffe6ec, #fff1e8, #fce4f1);
     color: #914c69;
+    background: linear-gradient(135deg, #ffe6ec, #fff1e8, #fce4f1);
     min-height: 100vh;
     overflow-x: hidden;
 }
 
-/* ALL SCREENS */
+/* GENERAL SCREENS */
 .screen {
     min-height: 100vh;
     display: none;
@@ -33,9 +33,9 @@ body {
     display: flex;
 }
 
-/* NORMAL CARDS */
+/* CARDS */
 .card {
-    background: rgba(255, 248, 249, 0.93);
+    background: rgba(255, 248, 249, 0.94);
     padding: 40px;
     border-radius: 30px;
     width: 100%;
@@ -93,7 +93,6 @@ button:hover {
 .cat {
     font-size: 6rem;
     margin: 20px 0;
-    transition: 0.3s;
 }
 
 /* FLOATING HEARTS */
@@ -102,7 +101,7 @@ button:hover {
     animation: float 7s linear infinite;
     pointer-events: none;
     opacity: 0.65;
-    z-index: 20;
+    z-index: 50;
 }
 
 @keyframes float {
@@ -110,11 +109,9 @@ button:hover {
         transform: translateY(100vh) rotate(0deg);
         opacity: 0;
     }
-
     15% {
         opacity: 0.8;
     }
-
     100% {
         transform: translateY(-100px) rotate(360deg);
         opacity: 0;
@@ -126,7 +123,6 @@ button:hover {
         opacity: 0;
         transform: translateY(20px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
@@ -134,34 +130,34 @@ button:hover {
 }
 
 /* ==========================================
-   FINAL SCREEN - PHOTO BACKGROUND
-   PHOTO LEFT + MESSAGE RIGHT
+   FINAL SCREEN
+   BACKGROUND PHOTO + PHOTO LEFT + MESSAGE RIGHT
 ========================================== */
 
 #finalScreen {
+    display: none;
     position: relative;
-    min-height: 100vh;
     width: 100%;
-    padding: 25px;
+    min-height: 100vh;
+    padding: 20px;
     overflow: hidden;
-    background: transparent;
 }
 
 /* BACKGROUND PHOTO */
 #finalScreen::before {
     content: "";
     position: absolute;
-    inset: -20px;
+    inset: -15px;
     background-image: url("WhatsApp Image 2026-11-30 at 8.06.25 PM.jpeg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    filter: blur(7px);
-    transform: scale(1.05);
+    filter: blur(8px);
+    transform: scale(1.04);
     z-index: 0;
 }
 
-/* SOFT PINK OVERLAY */
+/* PINK TINT OVER BACKGROUND */
 #finalScreen::after {
     content: "";
     position: absolute;
@@ -170,65 +166,74 @@ button:hover {
     z-index: 1;
 }
 
-/* SIDE-BY-SIDE GRID */
-#finalScreen .final-layout {
-    position: relative;
-    z-index: 2;
-
+/* FINAL SCREEN GRID */
+#finalScreen.active {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
-
-    width: 100%;
-    max-width: 1400px;
-    min-height: calc(100vh - 50px);
-
-    align-items: center;
-    justify-content: center;
-    gap: 30px;
-
-    margin: auto;
+    grid-template-rows: minmax(0, 1fr) !important;
+    grid-auto-flow: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 25px !important;
+    height: 100vh !important;
+    min-height: 100vh !important;
+    overflow: hidden !important;
 }
 
-/* PHOTO FRAME */
-#finalScreen .photo-container {
-    width: 100%;
-    max-width: 650px;
-    margin: auto;
+/* LEFT SIDE: PHOTO */
+#finalScreen > .photo-container {
+    position: relative;
+    z-index: 2;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 700px !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
 
-    background: rgba(255, 248, 249, 0.9);
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
     padding: 12px;
-
+    background: rgba(255, 248, 249, 0.82);
     border-radius: 25px;
-    box-shadow: 0 12px 35px rgba(130, 50, 75, 0.2);
     border: 2px solid white;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    box-shadow: 0 12px 35px rgba(130, 50, 75, 0.2);
 }
 
-/* WHOLE PHOTO - NEVER CROP */
-#finalScreen .final-photo {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: 78vh;
+/* WHOLE PHOTO */
+#finalScreen > .photo-container > .final-photo {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: calc(100vh - 60px) !important;
 
     object-fit: contain !important;
-    object-position: center;
+    object-position: center !important;
 
     border-radius: 17px;
 }
 
-/* MESSAGE CARD */
-#finalScreen .final-card {
-    width: 100%;
-    max-width: 650px;
-    margin: auto;
+/* RIGHT SIDE: MESSAGE */
+#finalScreen > .final-card {
+    position: relative;
+    z-index: 2;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: 700px !important;
+    max-height: calc(100vh - 40px) !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
 
-    background: rgba(255, 248, 249, 0.94);
+    overflow-y: auto;
+
+    background: rgba(255, 248, 249, 0.95);
     padding: 30px 25px;
-
     border-radius: 30px;
     box-shadow: 0 15px 40px rgba(155, 67, 100, 0.2);
     border: 1px solid white;
@@ -255,32 +260,43 @@ button:hover {
 }
 
 /* ==========================================
-   PHONE SCREEN
+   SMALL PHONE LAYOUT
 ========================================== */
 
 @media screen and (max-width: 650px) {
 
-    #finalScreen {
-        padding: 15px;
+    #finalScreen.active {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: auto auto !important;
+        grid-auto-flow: row !important;
+        height: auto !important;
+        min-height: 100vh !important;
+        overflow: auto !important;
+        padding: 15px !important;
+        gap: 20px !important;
     }
 
-    #finalScreen .final-layout {
-        grid-template-columns: 1fr !important;
-        min-height: auto;
-        gap: 20px;
+    #finalScreen > .photo-container {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        height: auto !important;
+        max-width: 650px !important;
     }
 
-    #finalScreen .photo-container,
-    #finalScreen .final-card {
-        width: 100%;
-        max-width: 650px;
+    #finalScreen > .photo-container > .final-photo {
+        width: 100% !important;
+        height: auto !important;
+        max-height: 50vh !important;
     }
 
-    #finalScreen .final-photo {
-        max-height: 48vh;
-    }
-
-    #finalScreen .final-card {
+    #finalScreen > .final-card {
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+        width: 100% !important;
+        max-width: 650px !important;
+        max-height: none !important;
+        overflow: visible !important;
         padding: 25px 18px;
     }
 
@@ -318,14 +334,10 @@ function createHeart() {
 setInterval(createHeart, 500);
 </script>
 
-<!-- ==========================================
-     SLIDE 1
-========================================== -->
-
+<!-- SLIDE 1 -->
 <section class="screen active" id="screen1">
 
     <div class="card">
-
         <div class="big-emoji">🧸💗</div>
 
         <h1>Just For You</h1>
@@ -338,19 +350,14 @@ setInterval(createHeart, 500);
         <button class="primary" onclick="goToScreen(2)">
             Click here, my love 💌
         </button>
-
     </div>
 
 </section>
 
-<!-- ==========================================
-     SLIDE 2
-========================================== -->
-
+<!-- SLIDE 2 -->
 <section class="screen" id="screen2">
 
     <div class="card">
-
         <div class="big-emoji">🥺💗</div>
 
         <h1>I'm Sorry</h1>
@@ -373,19 +380,14 @@ setInterval(createHeart, 500);
         <button class="primary" onclick="goToScreen(3)">
             Open my little heart 💌
         </button>
-
     </div>
 
 </section>
 
-<!-- ==========================================
-     SLIDE 3
-========================================== -->
-
+<!-- SLIDE 3 -->
 <section class="screen" id="screen3">
 
     <div class="card">
-
         <div class="big-emoji">🥺</div>
 
         <h1>Have you forgiven me?</h1>
@@ -403,82 +405,65 @@ setInterval(createHeart, 500);
         <button class="secondary" onclick="nextNo()">
             Not yet 🙈
         </button>
-
     </div>
 
 </section>
 
-<!-- ==========================================
-     SLIDE 4
-     PHOTO LEFT + MESSAGE RIGHT
-========================================== -->
-
+<!-- SLIDE 4: DIRECT TWO-COLUMN LAYOUT -->
 <section class="screen" id="finalScreen">
 
-    <div class="final-layout">
+    <!-- PHOTO ON LEFT -->
+    <div class="photo-container">
 
-        <!-- COMPLETE PHOTO ON LEFT -->
+        <img
+            class="final-photo"
+            src="WhatsApp Image 2026-11-30 at 8.06.25 PM.jpeg"
+            alt="Our picture together"
+        >
 
-        <div class="photo-container">
+    </div>
 
-            <img
-                class="final-photo"
-                src="WhatsApp Image 2026-11-30 at 8.06.25 PM.jpeg"
-                alt="Our picture together"
-            >
+    <!-- MESSAGE ON RIGHT -->
+    <div class="final-card">
 
-        </div>
+        <div class="big-emoji">🥹💗</div>
 
-        <!-- MESSAGE ON RIGHT -->
+        <h1>YAYYY! ❤️</h1>
 
-        <div class="final-card">
+        <p>
+            Thank you for forgiving me, my love. 🥺
+        </p>
 
-            <div class="big-emoji">🥹💗</div>
+        <p>
+            I'm really sorry again for hurting you unintentionally.
+        </p>
 
-            <h1>YAYYY! ❤️</h1>
+        <p>
+            I love you so much, Charan. 💗
+        </p>
 
-            <p>
-                Thank you for forgiving me, my love. 🥺
-            </p>
+        <p>
+            Come here... you deserve the biggest hug! 🧸💕
+        </p>
 
-            <p>
-                I'm really sorry again for hurting you unintentionally.
-            </p>
-
-            <p>
-                I love you so much, Charan. 💗
-            </p>
-
-            <p>
-                Come here... you deserve the biggest hug! 🧸💕
-            </p>
-
-            <div class="final-emojis">
-                💕 🧸 💕
-            </div>
-
+        <div class="final-emojis">
+            💕 🧸 💕
         </div>
 
     </div>
 
 </section>
-
-<!-- ==========================================
-     JAVASCRIPT
-========================================== -->
 
 <script>
 
 /* SCREEN NAVIGATION */
 
 function goToScreen(number) {
-
     document.querySelectorAll(".screen").forEach(screen => {
         screen.classList.remove("active");
     });
 
     document.getElementById("screen" + number).classList.add("active");
-
 }
 
 /* NOT YET BUTTON */
@@ -508,7 +493,6 @@ const cats = [
 ];
 
 function nextNo() {
-
     noCount++;
 
     const index = (noCount - 1) % noMessages.length;
@@ -518,19 +502,16 @@ function nextNo() {
 
     document.getElementById("cat").textContent =
         cats[index];
-
 }
 
 /* YES BUTTON */
 
 function showFinal() {
-
     document.querySelectorAll(".screen").forEach(screen => {
         screen.classList.remove("active");
     });
 
     document.getElementById("finalScreen").classList.add("active");
-
 }
 
 </script>
