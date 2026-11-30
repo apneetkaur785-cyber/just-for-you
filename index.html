@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A little something ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: "Trebuchet MS", sans-serif;
+  background: linear-gradient(135deg, #ffe5ef, #fff5f8, #ffd9e8);
+  color: #87415f;
+  overflow-x: hidden;
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255,255,255,0.9);
+  padding: 28px 23px;
+  border-radius: 28px;
+  text-align: center;
+  box-shadow: 0 10px 35px rgba(180, 80, 120, 0.18);
+  animation: appear 0.45s ease;
+}
+
+.hidden { display: none; }
+
+h1 {
+  color: #d45d8c;
+  font-size: 26px;
+}
+
+p {
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.cat {
+  font-size: 85px;
+  margin: 10px;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 13px 25px;
+  font-size: 16px;
+  margin: 8px;
+  cursor: pointer;
+  transition: transform .2s;
+}
+
+button:hover { transform: scale(1.06); }
+
+.yes {
+  background: #e779a5;
+  color: white;
+}
+
+.no {
+  background: #f7e1eb;
+  color: #9b4267;
+}
+
+.final-img {
+  width: 100%;
+  border-radius: 18px;
+  margin-top: 15px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: floatUp linear forwards;
+  pointer-events: none;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(20deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIRST NOTE -->
+<div class="card" id="intro">
+  <div class="cat">🐻💌</div>
+
+  <h1>A little note for you</h1>
+
+  <p>
+    I'm really sorry for making you feel hurt, Charan. 🥺<br>
+    My intentions were never to hurt you or make you feel that way.<br>
+    Sometimes I don't express my feelings properly, and things come out differently than I mean them to.<br>
+    I never wanted to make things worse between us.<br>
+    I love you. ❤️
+  </p>
+
+  <button class="yes" onclick="showQuestion()">
+    Open my little heart 💌
+  </button>
+</div>
+
+
+<!-- FORGIVENESS QUESTION -->
+<div class="card hidden" id="question">
+  <div class="cat" id="cat">🐱</div>
+
+  <h1 id="questionText">Have you forgiven me? 🥺</h1>
+
+  <p id="littleMessage">
+    Whenever you're ready ❤️
+  </p>
+
+  <button class="yes" onclick="showFinal()">Yes ❤️</button>
+  <button class="no" onclick="nextNo()">No 🙈</button>
+</div>
+
+
+<!-- HAPPY ENDING -->
+<div class="card hidden" id="final">
+  <div class="cat">🥹❤️</div>
+
+  <h1>Yayyy! 🥰</h1>
+
+  <p>
+    Okay, now come here...<br>
+    I owe you the biggest hug. 🫂❤️
+  </p>
+
+  <img src="our-picture.jpg" class="final-img" alt="Our picture">
+
+  <p>
+    I love you, Charan ❤️
+  </p>
+</div>
+
+
+<script>
+
+let noCount = 0;
+
+const messages = [
+  ["🥺🐱", "Please forgive me?", "I really didn't mean to hurt you. ❤️"],
+  ["😭🐱", "Pretty please? 🥹", "This little cat is asking very nicely..."],
+  ["🐱👉👈", "One tiny yes? ❤️", "My apology is sincere, I promise."],
+  ["😿💗", "Still thinking?", "It's okay. Take your time. ❤️"],
+  ["🥹🫶", "Whenever you're ready...", "I just hope we can be okay. ❤️"],
+  ["🐻💞", "One more little question?", "Sending you a tiny hug. 🫂"],
+  ["😽💕", "I'll ask again gently...", "Have you forgiven me? 🥺"]
+];
+
+function showQuestion() {
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("question").classList.remove("hidden");
+}
+
+function nextNo() {
+  noCount++;
+
+  const stage = messages[(noCount - 1) % messages.length];
+
+  document.getElementById("cat").textContent = stage[0];
+  document.getElementById("questionText").textContent = stage[1];
+  document.getElementById("littleMessage").textContent = stage[2];
+}
+
+function showFinal() {
+  document.getElementById("question").classList.add("hidden");
+  document.getElementById("final").classList.remove("hidden");
+  createHearts();
+}
+
+function createHearts() {
+  for (let i = 0; i < 35; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = ["❤️", "💕", "💗", "💖", "💘"][Math.floor(Math.random() * 5)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+    document.body.appendChild(heart);
+  }
+}
+
+</script>
+</body>
+</html>
