@@ -136,6 +136,7 @@ button:hover {
     margin-top: 18px;
 }
 
+
 /* SLIDE 1 */
 
 #intro .card {
@@ -155,6 +156,7 @@ button:hover {
     color: #a85e7d;
 }
 
+
 /* SLIDE 2 */
 
 .apology-text {
@@ -168,6 +170,7 @@ button:hover {
 .apology-text p {
     margin: 8px 0;
 }
+
 
 /* SLIDE 3 */
 
@@ -192,23 +195,49 @@ button:hover {
     transition: 0.3s;
 }
 
-/* SLIDE 4 - FULL PHOTO WITHOUT CROPPING */
+
+/* SLIDE 4 - COMPLETE PHOTO + MESSAGE */
 
 .final-screen {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 25px 15px 40px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    background:
+        radial-gradient(circle at 10% 10%, #ffe7ed, transparent 35%),
+        linear-gradient(135deg, #fff9f6, #f8dfe6);
     position: relative;
     overflow: hidden;
+}
 
-    background-image:
-        linear-gradient(
-            rgba(80, 35, 55, 0.12),
-            rgba(80, 35, 55, 0.20)
-        ),
-        url("WhatsApp Image 2026-11-30 at 8.06.25 PM.jpeg");
+.final-screen.active {
+    display: flex;
+}
 
-    background-position: center;
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-color: #f8dfe6;
+.final-photo-container {
+    width: 100%;
+    max-width: 850px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+
+.final-photo {
+    display: block;
+    width: 100%;
+    max-width: 850px;
+    max-height: 65vh;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(120, 61, 88, 0.20);
 }
 
 .final-card {
@@ -216,38 +245,43 @@ button:hover {
     z-index: 2;
     width: 100%;
     max-width: 520px;
-    padding: 35px 25px;
+    padding: 28px 24px;
     text-align: center;
-    border-radius: 30px;
-    background: rgba(255, 248, 250, 0.84);
-    border: 1px solid rgba(255,255,255,0.7);
-    backdrop-filter: blur(8px);
-    box-shadow: 0 20px 50px rgba(60, 20, 40, 0.25);
+    border-radius: 28px;
+    background: rgba(255, 248, 250, 0.94);
+    border: 1px solid rgba(255,255,255,0.9);
+    box-shadow: 0 15px 40px rgba(120, 61, 88, 0.15);
 }
 
 .final-card h1 {
-    font-size: 42px;
+    font-size: 40px;
+    margin: 8px 0 12px;
 }
 
 .final-card p {
     color: #78445c;
     font-weight: 500;
+    margin: 10px 0;
 }
 
 .final-emoji {
-    font-size: 75px;
+    font-size: 60px;
     animation: heartbeat 1.8s infinite;
 }
 
+
+/* FLOATING HEARTS */
+
 .floating-heart {
-    position: absolute;
+    position: fixed;
     bottom: -30px;
     font-size: 25px;
     animation: rise 7s linear infinite;
     opacity: 0.8;
-    z-index: 1;
+    z-index: 5;
     pointer-events: none;
 }
+
 
 /* ANIMATIONS */
 
@@ -256,6 +290,7 @@ button:hover {
         opacity: 0;
         transform: translateY(15px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -266,6 +301,7 @@ button:hover {
     0%, 100% {
         transform: scale(1);
     }
+
     50% {
         transform: scale(1.13);
     }
@@ -275,6 +311,7 @@ button:hover {
     0%, 100% {
         transform: translateY(0);
     }
+
     50% {
         transform: translateY(-12px);
     }
@@ -285,18 +322,22 @@ button:hover {
         transform: translateY(0) rotate(0deg);
         opacity: 0;
     }
+
     10% {
         opacity: 0.8;
     }
+
     100% {
         transform: translateY(-110vh) rotate(360deg);
         opacity: 0;
     }
 }
 
+
 /* MOBILE RESPONSIVE */
 
 @media (max-width: 480px) {
+
     h1 {
         font-size: 35px;
     }
@@ -313,18 +354,34 @@ button:hover {
         padding: 14px 22px;
     }
 
+    .final-screen {
+        padding: 15px 10px 30px;
+        gap: 15px;
+    }
+
+    .final-photo {
+        max-height: 55vh;
+        border-radius: 15px;
+    }
+
     .final-card {
-        padding: 28px 20px;
+        padding: 24px 18px;
     }
 
     .final-card h1 {
         font-size: 35px;
     }
+
+    .final-card p {
+        font-size: 14px;
+    }
 }
+
 </style>
 </head>
 
 <body>
+
 
 <!-- SLIDE 1: JUST FOR YOU -->
 
@@ -441,9 +498,19 @@ button:hover {
 </section>
 
 
-<!-- SLIDE 4: FINAL SCREEN -->
+<!-- SLIDE 4: FINAL PHOTO + MESSAGE -->
 
 <section id="final" class="screen final-screen">
+
+    <div class="final-photo-container">
+
+        <img
+            class="final-photo"
+            src="WhatsApp Image 2026-11-30 at 8.06.25 PM.jpeg"
+            alt="Our picture together"
+        >
+
+    </div>
 
     <div class="final-card">
 
@@ -467,7 +534,7 @@ button:hover {
             Come here... you deserve the biggest hug! 🫂💗
         </p>
 
-        <div style="font-size:35px; margin-top:15px;">
+        <div style="font-size:30px; margin-top:10px;">
             💕 🧸 💕
         </div>
 
@@ -495,7 +562,7 @@ function showScreen(screenId) {
 }
 
 
-/* CUTE MESSAGES FOR "NOT YET" */
+/* CUTE MESSAGES FOR "NOT YET 🙈" */
 
 const messages = [
     "A tiny kitten is asking for one more chance... 🥺🐱",
@@ -545,21 +612,13 @@ function showFinal() {
 
 function createHearts() {
 
-    const finalScreen = document.getElementById("final");
+    const hearts = ["❤️", "💗", "💕", "💖", "💘"];
 
     for (let i = 0; i < 25; i++) {
 
         const heart = document.createElement("div");
 
         heart.className = "floating-heart";
-
-        const hearts = [
-            "❤️",
-            "💗",
-            "💕",
-            "💖",
-            "💘"
-        ];
 
         heart.innerText =
             hearts[Math.floor(Math.random() * hearts.length)];
@@ -573,7 +632,7 @@ function createHearts() {
         heart.style.animationDelay =
             Math.random() * 4 + "s";
 
-        finalScreen.appendChild(heart);
+        document.body.appendChild(heart);
     }
 }
 
