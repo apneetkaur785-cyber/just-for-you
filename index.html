@@ -6,42 +6,26 @@
 <title>Just For You ❤️</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
-
-:root {
-    --blush: #f8dfe6;
-    --rose: #e8a9bd;
-    --dusty-rose: #c97896;
-    --deep-rose: #9b496a;
-    --cream: #fff9f6;
-    --berry: #783d58;
-    --text: #704858;
-}
-
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #ffe6ec, #fff1e8, #fce4f1);
+    color: #914c69;
     min-height: 100vh;
-    font-family: 'DM Sans', sans-serif;
-    background:
-        radial-gradient(circle at 15% 15%, #ffe7ed 0%, transparent 30%),
-        radial-gradient(circle at 85% 85%, #f6d6e3 0%, transparent 35%),
-        linear-gradient(135deg, #fff9f6, #fbe8ee, #f8dfe6);
-    color: var(--text);
     overflow-x: hidden;
 }
 
 .screen {
-    display: none;
     min-height: 100vh;
-    width: 100%;
-    padding: 25px;
-    align-items: center;
+    display: none;
     justify-content: center;
-    animation: fadeIn 0.8s ease;
+    align-items: center;
+    padding: 25px;
+    text-align: center;
 }
 
 .screen.active {
@@ -49,436 +33,292 @@ body {
 }
 
 .card {
-    width: 100%;
-    max-width: 460px;
-    padding: 38px 28px;
+    background: rgba(255, 248, 249, 0.93);
+    padding: 40px;
     border-radius: 30px;
-    text-align: center;
-    background: rgba(255, 250, 248, 0.88);
-    border: 1px solid rgba(255,255,255,0.85);
-    box-shadow: 0 18px 50px rgba(156, 76, 111, 0.13);
-    backdrop-filter: blur(15px);
-}
-
-.eyebrow {
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    font-size: 11px;
-    color: var(--dusty-rose);
-    margin-bottom: 15px;
-}
-
-h1, h2 {
-    font-family: 'Playfair Display', serif;
-    color: var(--deep-rose);
+    width: 100%;
+    max-width: 650px;
+    box-shadow: 0 15px 40px rgba(155, 67, 100, 0.15);
+    border: 1px solid rgba(255,255,255,0.8);
+    animation: appear 0.7s ease;
 }
 
 h1 {
-    font-size: 43px;
-    line-height: 1.2;
-    margin: 10px 0 15px;
-}
-
-h2 {
-    font-size: 31px;
-    line-height: 1.3;
-    margin: 12px 0;
+    color: #a34f70;
+    font-size: 2.6rem;
+    margin-bottom: 20px;
 }
 
 p {
-    line-height: 1.8;
-    font-size: 15px;
+    font-family: Arial, sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: #89536a;
 }
 
-.heart {
-    font-size: 65px;
-    animation: heartbeat 1.8s infinite;
-    display: inline-block;
-}
-
-.cute {
-    font-size: 75px;
-    margin: 10px 0;
-    animation: float 3s ease-in-out infinite;
+.big-emoji {
+    font-size: 5rem;
+    margin-bottom: 15px;
 }
 
 button {
     border: none;
-    cursor: pointer;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 15px;
-    font-weight: 700;
-    padding: 15px 27px;
+    padding: 15px 28px;
+    margin: 10px;
     border-radius: 50px;
-    margin: 10px 5px;
-    transition: 0.25s ease;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
 }
 
 button:hover {
-    transform: translateY(-3px) scale(1.03);
+    transform: scale(1.06);
 }
 
 .primary {
+    background: linear-gradient(135deg, #e96b9a, #c94f7c);
     color: white;
-    background: linear-gradient(135deg, #c97896, #a85076);
-    box-shadow: 0 8px 22px rgba(168, 80, 118, 0.25);
+    box-shadow: 0 5px 15px rgba(201, 79, 124, 0.25);
 }
 
 .secondary {
-    color: var(--deep-rose);
-    background: #f8e3ea;
-    border: 1px solid #edc3d3;
+    background: #f8dce6;
+    color: #a34f70;
 }
-
-.small-note {
-    font-size: 12px;
-    color: #b17a91;
-    margin-top: 18px;
-}
-
-
-/* SLIDE 1 */
-
-#intro .card {
-    background: rgba(255, 250, 248, 0.9);
-}
-
-.decorations {
-    font-size: 24px;
-    margin-bottom: 12px;
-    letter-spacing: 8px;
-}
-
-.intro-subtitle {
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 19px;
-    color: #a85e7d;
-}
-
-
-/* SLIDE 2 */
-
-.apology-text {
-    background: #fff3f6;
-    border-radius: 22px;
-    padding: 22px;
-    margin: 20px 0;
-    border: 1px solid #f3d3df;
-}
-
-.apology-text p {
-    margin: 8px 0;
-}
-
-
-/* SLIDE 3 */
 
 .cat {
-    font-size: 95px;
-    margin: 5px;
-    transition: 0.4s;
-}
-
-.question {
-    font-size: 22px;
-    font-family: 'Playfair Display', serif;
+    font-size: 6rem;
     margin: 20px 0;
-    color: var(--deep-rose);
-}
-
-#message {
-    min-height: 55px;
-    color: #a85e7d;
-    font-size: 14px;
-    margin-top: 18px;
     transition: 0.3s;
 }
 
-
-/* SLIDE 4 - COMPLETE PHOTO + MESSAGE */
-
-.final-screen {
-    display: none;
-    min-height: 100vh;
-    width: 100%;
-    padding: 25px 15px 40px;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
-    background:
-        radial-gradient(circle at 10% 10%, #ffe7ed, transparent 35%),
-        linear-gradient(135deg, #fff9f6, #f8dfe6);
-    position: relative;
-    overflow: hidden;
-}
-
-.final-screen.active {
-    display: flex;
-}
-
-.final-photo-container {
-    width: 100%;
-    max-width: 850px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    z-index: 1;
-}
-
-.final-photo {
-    display: block;
-    width: 100%;
-    max-width: 850px;
-    max-height: 65vh;
-    height: auto;
-    object-fit: contain;
-    object-position: center;
-    border-radius: 20px;
-    box-shadow: 0 15px 40px rgba(120, 61, 88, 0.20);
-}
-
-.final-card {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: 520px;
-    padding: 28px 24px;
-    text-align: center;
-    border-radius: 28px;
-    background: rgba(255, 248, 250, 0.94);
-    border: 1px solid rgba(255,255,255,0.9);
-    box-shadow: 0 15px 40px rgba(120, 61, 88, 0.15);
-}
-
-.final-card h1 {
-    font-size: 40px;
-    margin: 8px 0 12px;
-}
-
-.final-card p {
-    color: #78445c;
-    font-weight: 500;
-    margin: 10px 0;
-}
-
-.final-emoji {
-    font-size: 60px;
-    animation: heartbeat 1.8s infinite;
-}
-
-
-/* FLOATING HEARTS */
-
-.floating-heart {
+.heart {
     position: fixed;
-    bottom: -30px;
-    font-size: 25px;
-    animation: rise 7s linear infinite;
-    opacity: 0.8;
-    z-index: 5;
+    animation: float 7s linear infinite;
     pointer-events: none;
+    opacity: 0.65;
+    z-index: 0;
 }
 
+@keyframes float {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
 
-/* ANIMATIONS */
-
-@keyframes fadeIn {
+@keyframes appear {
     from {
         opacity: 0;
-        transform: translateY(15px);
+        transform: translateY(20px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-@keyframes heartbeat {
-    0%, 100% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.13);
-    }
+/* FINAL SLIDE */
+#finalScreen {
+    padding: 25px;
 }
 
-@keyframes float {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-12px);
-    }
+.final-layout {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    animation: appear 0.8s ease;
 }
 
-@keyframes rise {
-    0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-    }
-
-    10% {
-        opacity: 0.8;
-    }
-
-    100% {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
+/* PHOTO SIDE */
+.photo-container {
+    flex: 1;
+    min-width: 0;
+    max-width: 600px;
+    background: #fff8f9;
+    padding: 12px;
+    border-radius: 25px;
+    box-shadow: 0 12px 35px rgba(130, 50, 75, 0.18);
+    border: 2px solid white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
+.final-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 85vh;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 17px;
+}
 
-/* MOBILE RESPONSIVE */
+/* MESSAGE SIDE */
+.final-card {
+    flex: 1;
+    max-width: 570px;
+    background: rgba(255, 248, 249, 0.95);
+    padding: 35px 25px;
+    border-radius: 30px;
+    box-shadow: 0 15px 40px rgba(155, 67, 100, 0.15);
+    border: 1px solid white;
+}
 
-@media (max-width: 480px) {
+.final-card h1 {
+    font-size: 2.6rem;
+    margin-top: 10px;
+}
 
-    h1 {
-        font-size: 35px;
+.final-card p {
+    margin: 18px 0;
+}
+
+.final-emojis {
+    font-size: 2.2rem;
+    margin-top: 25px;
+}
+
+/* MOBILE */
+@media (max-width: 850px) {
+    .final-layout {
+        flex-direction: column;
+        gap: 20px;
     }
 
-    h2 {
-        font-size: 27px;
-    }
-
-    .card {
-        padding: 30px 22px;
-    }
-
-    button {
-        padding: 14px 22px;
-    }
-
-    .final-screen {
-        padding: 15px 10px 30px;
-        gap: 15px;
+    .photo-container {
+        width: 100%;
+        max-width: 650px;
     }
 
     .final-photo {
-        max-height: 55vh;
-        border-radius: 15px;
+        max-height: 60vh;
     }
 
     .final-card {
-        padding: 24px 18px;
-    }
-
-    .final-card h1 {
-        font-size: 35px;
-    }
-
-    .final-card p {
-        font-size: 14px;
+        width: 100%;
+        max-width: 650px;
     }
 }
 
+@media (max-width: 500px) {
+    .card {
+        padding: 25px 20px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .final-card {
+        padding: 25px 18px;
+    }
+
+    .final-card h1 {
+        font-size: 2.1rem;
+    }
+
+    .final-photo {
+        max-height: 50vh;
+    }
+
+    p {
+        font-size: 1rem;
+    }
+
+    button {
+        padding: 13px 22px;
+    }
+}
 </style>
 </head>
 
 <body>
 
+<!-- FLOATING HEARTS -->
+<script>
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["❤️", "💕", "💗", "💖", "💘"][Math.floor(Math.random() * 5)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+    document.body.appendChild(heart);
 
-<!-- SLIDE 1: JUST FOR YOU -->
+    setTimeout(() => heart.remove(), 10000);
+}
 
-<section id="intro" class="screen active">
+setInterval(createHeart, 500);
+</script>
 
+<!-- SLIDE 1 -->
+<section class="screen active" id="screen1">
     <div class="card">
-
-        <div class="decorations">♡ ✧ ♡ ✧ ♡</div>
-
-        <div class="heart">💗</div>
-
-        <div class="eyebrow">A little something</div>
-
+        <div class="big-emoji">🧸💗</div>
         <h1>Just For You</h1>
-
-        <p class="intro-subtitle">
-            My favourite person,<br>
-            I made something for you...
+        <p>
+            A little something from my heart,
+            made especially for you. ❤️
         </p>
 
-        <div class="cute">🧸</div>
-
-        <button class="primary" onclick="showScreen('apology')">
+        <button class="primary" onclick="goToScreen(2)">
             Click here, my love 💌
         </button>
+    </div>
+</section>
 
-        <p class="small-note">
-            Made with love, only for you ❤️
+<!-- SLIDE 2 -->
+<section class="screen" id="screen2">
+    <div class="card">
+        <div class="big-emoji">🥺💗</div>
+
+        <h1>I'm Sorry</h1>
+
+        <p>
+            I'm really sorry for making you feel hurt, Charan. 🥺
         </p>
 
-    </div>
+        <p>
+            My intentions were never to hurt you or make you feel that way.
+            Sometimes I don't express my feelings properly, and things come
+            out differently than I mean them to.
+        </p>
 
-</section>
+        <p>
+            I never wanted to make things worse between us.
+            I love you. ❤️
+        </p>
 
-
-<!-- SLIDE 2: APOLOGY -->
-
-<section id="apology" class="screen">
-
-    <div class="card">
-
-        <div class="cute">🥺</div>
-
-        <div class="eyebrow">From my heart</div>
-
-        <h2>I'm really sorry...</h2>
-
-        <div class="apology-text">
-
-            <p>
-                I'm really sorry for making you feel hurt, Charan. 🥺
-            </p>
-
-            <p>
-                My intentions were never to hurt you or make you feel that way.
-            </p>
-
-            <p>
-                Sometimes I don't express my feelings properly,
-                and things come out differently than I mean them to.
-            </p>
-
-            <p>
-                I never wanted to make things worse between us.
-            </p>
-
-            <p>
-                <strong>I love you. ❤️</strong>
-            </p>
-
-        </div>
-
-        <button class="primary" onclick="showScreen('question')">
+        <button class="primary" onclick="goToScreen(3)">
             Open my little heart 💌
         </button>
-
     </div>
-
 </section>
 
-
-<!-- SLIDE 3: FORGIVENESS QUESTION -->
-
-<section id="question" class="screen">
-
+<!-- SLIDE 3 -->
+<section class="screen" id="screen3">
     <div class="card">
+        <div class="big-emoji">🥺</div>
 
-        <div class="eyebrow">One little question</div>
+        <h1>Have you forgiven me?</h1>
 
-        <div id="cat" class="cat">🐱</div>
+        <div class="cat" id="cat">🐱</div>
 
-        <div class="question">
-            Have you forgiven me? 🥺
-        </div>
-
-        <p id="message">
-            I hope we can be okay again. ❤️
+        <p id="noMessage">
+            Please take your time, my love. ❤️
         </p>
 
         <button class="primary" onclick="showFinal()">
@@ -488,154 +328,106 @@ button:hover {
         <button class="secondary" onclick="nextNo()">
             Not yet 🙈
         </button>
-
-        <p class="small-note">
-            Take your time, my love. ❤️
-        </p>
-
     </div>
-
 </section>
 
+<!-- SLIDE 4: PHOTO BESIDE MESSAGE -->
+<section class="screen" id="finalScreen">
 
-<!-- SLIDE 4: FINAL PHOTO + MESSAGE -->
+    <div class="final-layout">
 
-<section id="final" class="screen final-screen">
-
-    <div class="final-photo-container">
-
-        <img
-            class="final-photo"
-            src="WhatsApp Image 2026-11-30 at 8.06.25 PM.jpeg"
-            alt="Our picture together"
-        >
-
-    </div>
-
-    <div class="final-card">
-
-        <div class="final-emoji">🥹💗</div>
-
-        <h1>YAYYY! ❤️</h1>
-
-        <p>
-            Thank you for forgiving me, my love. 🥹
-        </p>
-
-        <p>
-            I'm really sorry again for hurting you unintentionally.
-        </p>
-
-        <p>
-            I love you so much, Charan. ❤️
-        </p>
-
-        <p>
-            Come here... you deserve the biggest hug! 🫂💗
-        </p>
-
-        <div style="font-size:30px; margin-top:10px;">
-            💕 🧸 💕
+        <!-- COMPLETE PHOTO -->
+        <div class="photo-container">
+            <img
+                class="final-photo"
+                src="WhatsApp Image 2026-11-30 at 8.06.25 PM.jpeg"
+                alt="Our picture together"
+            >
         </div>
 
-    </div>
+        <!-- MESSAGE -->
+        <div class="final-card">
 
+            <div class="big-emoji">🥹💗</div>
+
+            <h1>YAYYY! ❤️</h1>
+
+            <p>
+                Thank you for forgiving me, my love. 🥺
+            </p>
+
+            <p>
+                I'm really sorry again for hurting you unintentionally.
+            </p>
+
+            <p>
+                I love you so much, Charan. 💗
+            </p>
+
+            <p>
+                Come here... you deserve the biggest hug! 🧸💕
+            </p>
+
+            <div class="final-emojis">
+                💕 🧸 💕
+            </div>
+
+        </div>
+    </div>
 </section>
 
-
 <script>
-
-/* SCREEN NAVIGATION */
-
-function showScreen(screenId) {
-
+function goToScreen(number) {
     document.querySelectorAll(".screen").forEach(screen => {
         screen.classList.remove("active");
     });
 
-    document.getElementById(screenId).classList.add("active");
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+    document.getElementById("screen" + number).classList.add("active");
 }
 
+let noCount = 0;
 
-/* CUTE MESSAGES FOR "NOT YET 🙈" */
-
-const messages = [
-    "A tiny kitten is asking for one more chance... 🥺🐱",
-    "Okay, I'll wait... but sending you a little hug. 🫂",
-    "My heart says I hope we can be okay. ❤️",
-    "This little cat is sitting patiently for you. 🐱",
-    "No pressure, my love. I just wanted you to know I care. 💗",
-    "Sending you the softest hug from here. 🧸",
-    "Whenever you're ready, I'm here. ❤️",
-    "One more little heart for you... 💌"
+const noMessages = [
+    "It's okay... take your time. 🥺",
+    "I understand, my love. ❤️",
+    "I'm still sorry for hurting you. 🥹",
+    "Whenever you're ready. 💗",
+    "Sending you a little hug. 🧸",
+    "I really do love you. ❤️",
+    "No pressure, my love. 🥺",
+    "I'll give you the time you need. 💕"
 ];
 
-let messageIndex = 0;
+const cats = [
+    "🐱",
+    "🥺🐱",
+    "😿",
+    "🐈‍⬛🥺",
+    "🐱💗",
+    "🙈🐱",
+    "😽",
+    "🐾🥹"
+];
 
 function nextNo() {
+    noCount++;
 
-    document.getElementById("message").innerText =
-        messages[messageIndex % messages.length];
+    const index = (noCount - 1) % noMessages.length;
 
-    const cats = [
-        "🐱",
-        "🥺🐱",
-        "😿",
-        "🐈",
-        "🐱💗",
-        "🧸🐱"
-    ];
+    document.getElementById("noMessage").textContent =
+        noMessages[index];
 
-    document.getElementById("cat").innerText =
-        cats[messageIndex % cats.length];
-
-    messageIndex++;
+    document.getElementById("cat").textContent =
+        cats[index];
 }
-
-
-/* FINAL SCREEN */
 
 function showFinal() {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
 
-    showScreen("final");
-
-    createHearts();
+    document.getElementById("finalScreen").classList.add("active");
 }
-
-
-/* FLOATING HEARTS */
-
-function createHearts() {
-
-    const hearts = ["❤️", "💗", "💕", "💖", "💘"];
-
-    for (let i = 0; i < 25; i++) {
-
-        const heart = document.createElement("div");
-
-        heart.className = "floating-heart";
-
-        heart.innerText =
-            hearts[Math.floor(Math.random() * hearts.length)];
-
-        heart.style.left =
-            Math.random() * 100 + "%";
-
-        heart.style.animationDuration =
-            (5 + Math.random() * 5) + "s";
-
-        heart.style.animationDelay =
-            Math.random() * 4 + "s";
-
-        document.body.appendChild(heart);
-    }
-}
-
 </script>
 
 </body>
