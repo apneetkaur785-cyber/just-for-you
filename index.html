@@ -1,207 +1,547 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A little something ❤️</title>
+<title>Just For You ❤️</title>
 
 <style>
-* { box-sizing: border-box; }
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+:root {
+    --blush: #f8dfe6;
+    --rose: #e8a9bd;
+    --dusty-rose: #c97896;
+    --deep-rose: #9b496a;
+    --cream: #fff9f6;
+    --berry: #783d58;
+    --text: #704858;
+}
+
+* {
+    box-sizing: border-box;
+}
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  font-family: "Trebuchet MS", sans-serif;
-  background: linear-gradient(135deg, #ffe5ef, #fff5f8, #ffd9e8);
-  color: #87415f;
-  overflow-x: hidden;
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    background:
+        radial-gradient(circle at 15% 15%, #ffe7ed 0%, transparent 30%),
+        radial-gradient(circle at 85% 85%, #f6d6e3 0%, transparent 35%),
+        linear-gradient(135deg, #fff9f6, #fbe8ee, #f8dfe6);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 25px;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.8s ease;
+}
+
+.screen.active {
+    display: flex;
 }
 
 .card {
-  width: 100%;
-  max-width: 420px;
-  background: rgba(255,255,255,0.9);
-  padding: 28px 23px;
-  border-radius: 28px;
-  text-align: center;
-  box-shadow: 0 10px 35px rgba(180, 80, 120, 0.18);
-  animation: appear 0.45s ease;
+    width: 100%;
+    max-width: 460px;
+    padding: 38px 28px;
+    border-radius: 30px;
+    text-align: center;
+    background: rgba(255, 250, 248, 0.88);
+    border: 1px solid rgba(255,255,255,0.85);
+    box-shadow: 0 18px 50px rgba(156, 76, 111, 0.13);
+    backdrop-filter: blur(15px);
 }
 
-.hidden { display: none; }
+.eyebrow {
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-size: 11px;
+    color: var(--dusty-rose);
+    margin-bottom: 15px;
+}
+
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--deep-rose);
+}
 
 h1 {
-  color: #d45d8c;
-  font-size: 26px;
+    font-size: 43px;
+    line-height: 1.2;
+    margin: 10px 0 15px;
+}
+
+h2 {
+    font-size: 31px;
+    line-height: 1.3;
+    margin: 12px 0;
 }
 
 p {
-  line-height: 1.8;
-  font-size: 16px;
-}
-
-.cat {
-  font-size: 85px;
-  margin: 10px;
-}
-
-button {
-  border: none;
-  border-radius: 30px;
-  padding: 13px 25px;
-  font-size: 16px;
-  margin: 8px;
-  cursor: pointer;
-  transition: transform .2s;
-}
-
-button:hover { transform: scale(1.06); }
-
-.yes {
-  background: #e779a5;
-  color: white;
-}
-
-.no {
-  background: #f7e1eb;
-  color: #9b4267;
-}
-
-.final-img {
-  width: 100%;
-  border-radius: 18px;
-  margin-top: 15px;
+    line-height: 1.8;
+    font-size: 15px;
 }
 
 .heart {
-  position: fixed;
-  bottom: -30px;
-  animation: floatUp linear forwards;
-  pointer-events: none;
+    font-size: 65px;
+    animation: heartbeat 1.8s infinite;
+    display: inline-block;
 }
 
-@keyframes appear {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+.cute {
+    font-size: 75px;
+    margin: 10px 0;
+    animation: float 3s ease-in-out infinite;
 }
 
-@keyframes floatUp {
-  to {
-    transform: translateY(-110vh) rotate(20deg);
-    opacity: 0;
-  }
+button {
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 15px 27px;
+    border-radius: 50px;
+    margin: 10px 5px;
+    transition: 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.03);
+}
+
+.primary {
+    color: white;
+    background: linear-gradient(135deg, #c97896, #a85076);
+    box-shadow: 0 8px 22px rgba(168, 80, 118, 0.25);
+}
+
+.secondary {
+    color: var(--deep-rose);
+    background: #f8e3ea;
+    border: 1px solid #edc3d3;
+}
+
+.small-note {
+    font-size: 12px;
+    color: #b17a91;
+    margin-top: 18px;
+}
+
+/* Slide 1 */
+
+#intro .card {
+    background: rgba(255, 250, 248, 0.9);
+}
+
+.decorations {
+    font-size: 24px;
+    margin-bottom: 12px;
+    letter-spacing: 8px;
+}
+
+.intro-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 19px;
+    color: #a85e7d;
+}
+
+/* Slide 2 */
+
+.apology-text {
+    background: #fff3f6;
+    border-radius: 22px;
+    padding: 22px;
+    margin: 20px 0;
+    border: 1px solid #f3d3df;
+}
+
+.apology-text p {
+    margin: 8px 0;
+}
+
+/* Slide 3 */
+
+.cat {
+    font-size: 95px;
+    margin: 5px;
+    transition: 0.4s;
+}
+
+.question {
+    font-size: 22px;
+    font-family: 'Playfair Display', serif;
+    margin: 20px 0;
+    color: var(--deep-rose);
+}
+
+#message {
+    min-height: 55px;
+    color: #a85e7d;
+    font-size: 14px;
+    margin-top: 18px;
+    transition: 0.3s;
+}
+
+/* Slide 4 */
+
+.final-screen {
+    position: relative;
+    overflow: hidden;
+    background-image:
+        linear-gradient(
+            rgba(80, 35, 55, 0.25),
+            rgba(80, 35, 55, 0.40)
+        ),
+        url("WhatsApp Image 2026-11-30 at 8.06.25 PM.jpeg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.final-card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 520px;
+    padding: 35px 25px;
+    text-align: center;
+    border-radius: 30px;
+    background: rgba(255, 248, 250, 0.84);
+    border: 1px solid rgba(255,255,255,0.7);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 20px 50px rgba(60, 20, 40, 0.25);
+}
+
+.final-card h1 {
+    font-size: 42px;
+}
+
+.final-card p {
+    color: #78445c;
+    font-weight: 500;
+}
+
+.final-emoji {
+    font-size: 75px;
+    animation: heartbeat 1.8s infinite;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -30px;
+    font-size: 25px;
+    animation: rise 7s linear infinite;
+    opacity: 0.8;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Animations */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.13);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes rise {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 35px;
+    }
+
+    h2 {
+        font-size: 27px;
+    }
+
+    .card {
+        padding: 30px 22px;
+    }
+
+    button {
+        padding: 14px 22px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<!-- FIRST NOTE -->
-<div class="card" id="intro">
-  <div class="cat">🐻💌</div>
+<!-- SLIDE 1: JUST FOR YOU -->
 
-  <h1>A little note for you</h1>
+<section id="intro" class="screen active">
+    <div class="card">
 
-  <p>
-    I'm really sorry for making you feel hurt, Charan. 🥺<br>
-    My intentions were never to hurt you or make you feel that way.<br>
-    Sometimes I don't express my feelings properly, and things come out differently than I mean them to.<br>
-    I never wanted to make things worse between us.<br>
-    I love you. ❤️
-  </p>
+        <div class="decorations">♡ ✧ ♡ ✧ ♡</div>
 
-  <button class="yes" onclick="showQuestion()">
-    Open my little heart 💌
-  </button>
-</div>
+        <div class="heart">💗</div>
 
+        <div class="eyebrow">A little something</div>
 
-<!-- FORGIVENESS QUESTION -->
-<div class="card hidden" id="question">
-  <div class="cat" id="cat">🐱</div>
+        <h1>Just For You</h1>
 
-  <h1 id="questionText">Have you forgiven me? 🥺</h1>
+        <p class="intro-subtitle">
+            My favourite person,<br>
+            I made something for you...
+        </p>
 
-  <p id="littleMessage">
-    Whenever you're ready ❤️
-  </p>
+        <div class="cute">🧸</div>
 
-  <button class="yes" onclick="showFinal()">Yes ❤️</button>
-  <button class="no" onclick="nextNo()">No 🙈</button>
-</div>
+        <button class="primary" onclick="showScreen('apology')">
+            Click here, my love 💌
+        </button>
+
+        <p class="small-note">
+            Made with love, only for you ❤️
+        </p>
+
+    </div>
+</section>
 
 
-<!-- HAPPY ENDING -->
-<div class="card hidden" id="final">
-  <div class="cat">🥹❤️</div>
+<!-- SLIDE 2: APOLOGY -->
 
-  <h1>Yayyy! 🥰</h1>
+<section id="apology" class="screen">
+    <div class="card">
 
-  <p>
-    Okay, now come here...<br>
-    I owe you the biggest hug. 🫂❤️
-  </p>
+        <div class="cute">🥺</div>
 
-  <img src="our-picture.jpg" class="final-img" alt="Our picture">
+        <div class="eyebrow">From my heart</div>
 
-  <p>
-    I love you, Charan ❤️
-  </p>
-</div>
+        <h2>I'm really sorry...</h2>
+
+        <div class="apology-text">
+
+            <p>
+                I'm really sorry for making you feel hurt, Charan. 🥺
+            </p>
+
+            <p>
+                My intentions were never to hurt you or make you feel that way.
+            </p>
+
+            <p>
+                Sometimes I don't express my feelings properly,
+                and things come out differently than I mean them to.
+            </p>
+
+            <p>
+                I never wanted to make things worse between us.
+            </p>
+
+            <p>
+                <strong>I love you. ❤️</strong>
+            </p>
+
+        </div>
+
+        <button class="primary" onclick="showScreen('question')">
+            Open my little heart 💌
+        </button>
+
+    </div>
+</section>
+
+
+<!-- SLIDE 3: FORGIVENESS QUESTION -->
+
+<section id="question" class="screen">
+    <div class="card">
+
+        <div class="eyebrow">One little question</div>
+
+        <div id="cat" class="cat">🐱</div>
+
+        <div class="question">
+            Have you forgiven me? 🥺
+        </div>
+
+        <p id="message">
+            I hope we can be okay again. ❤️
+        </p>
+
+        <button class="primary" onclick="showFinal()">
+            Yes ❤️
+        </button>
+
+        <button class="secondary" onclick="nextNo()">
+            Not yet 🙈
+        </button>
+
+        <p class="small-note">
+            Take your time, my love. ❤️
+        </p>
+
+    </div>
+</section>
+
+
+<!-- SLIDE 4: FINAL SCREEN -->
+
+<section id="final" class="screen final-screen">
+
+    <div class="final-card">
+
+        <div class="final-emoji">🥹💗</div>
+
+        <h1>YAYYY! ❤️</h1>
+
+        <p>
+            Thank you for forgiving me, my love. 🥹
+        </p>
+
+        <p>
+            I'm really sorry again for hurting you unintentionally.
+        </p>
+
+        <p>
+            I love you so much, Charan. ❤️
+        </p>
+
+        <p>
+            Come here... you deserve the biggest hug! 🫂💗
+        </p>
+
+        <div style="font-size:35px; margin-top:15px;">
+            💕 🧸 💕
+        </div>
+
+    </div>
+
+</section>
 
 
 <script>
 
-let noCount = 0;
+function showScreen(screenId) {
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(screenId).classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+// Cute messages for the "Not yet" button
 
 const messages = [
-  ["🥺🐱", "Please forgive me?", "I really didn't mean to hurt you. ❤️"],
-  ["😭🐱", "Pretty please? 🥹", "This little cat is asking very nicely..."],
-  ["🐱👉👈", "One tiny yes? ❤️", "My apology is sincere, I promise."],
-  ["😿💗", "Still thinking?", "It's okay. Take your time. ❤️"],
-  ["🥹🫶", "Whenever you're ready...", "I just hope we can be okay. ❤️"],
-  ["🐻💞", "One more little question?", "Sending you a tiny hug. 🫂"],
-  ["😽💕", "I'll ask again gently...", "Have you forgiven me? 🥺"]
+    "A tiny kitten is asking for one more chance... 🥺🐱",
+    "Okay, I'll wait... but sending you a little hug. 🫂",
+    "My heart says I hope we can be okay. ❤️",
+    "This little cat is sitting patiently for you. 🐱",
+    "No pressure, my love. I just wanted you to know I care. 💗",
+    "Sending you the softest hug from here. 🧸",
+    "Whenever you're ready, I'm here. ❤️",
+    "One more little heart for you... 💌"
 ];
 
-function showQuestion() {
-  document.getElementById("intro").classList.add("hidden");
-  document.getElementById("question").classList.remove("hidden");
-}
+let messageIndex = 0;
 
 function nextNo() {
-  noCount++;
 
-  const stage = messages[(noCount - 1) % messages.length];
+    messageIndex = messageIndex % messages.length;
 
-  document.getElementById("cat").textContent = stage[0];
-  document.getElementById("questionText").textContent = stage[1];
-  document.getElementById("littleMessage").textContent = stage[2];
+    document.getElementById("message").innerText =
+        messages[messageIndex];
+
+    const cats = ["🐱", "🥺🐱", "😿", "🐈", "🐱💗", "🧸🐱"];
+
+    document.getElementById("cat").innerText =
+        cats[messageIndex % cats.length];
+
+    messageIndex++;
 }
+
+
+// Final screen
 
 function showFinal() {
-  document.getElementById("question").classList.add("hidden");
-  document.getElementById("final").classList.remove("hidden");
-  createHearts();
+    showScreen("final");
+    createHearts();
 }
 
+
+// Floating hearts
+
 function createHearts() {
-  for (let i = 0; i < 35; i++) {
-    const heart = document.createElement("div");
-    heart.className = "heart";
-    heart.textContent = ["❤️", "💕", "💗", "💖", "💘"][Math.floor(Math.random() * 5)];
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = (15 + Math.random() * 25) + "px";
-    heart.style.animationDuration = (3 + Math.random() * 5) + "s";
-    document.body.appendChild(heart);
-  }
+
+    const finalScreen = document.getElementById("final");
+
+    for (let i = 0; i < 25; i++) {
+
+        const heart = document.createElement("div");
+
+        heart.className = "floating-heart";
+
+        const hearts = ["❤️", "💗", "💕", "💖", "💘"];
+
+        heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+
+        heart.style.left = Math.random() * 100 + "%";
+
+        heart.style.animationDuration =
+            (5 + Math.random() * 5) + "s";
+
+        heart.style.animationDelay =
+            Math.random() * 4 + "s";
+
+        finalScreen.appendChild(heart);
+    }
 }
 
 </script>
+
 </body>
 </html>
