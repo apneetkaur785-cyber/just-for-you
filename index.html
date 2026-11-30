@@ -19,6 +19,7 @@ body {
     overflow-x: hidden;
 }
 
+/* ALL SCREENS */
 .screen {
     min-height: 100vh;
     display: none;
@@ -32,6 +33,7 @@ body {
     display: flex;
 }
 
+/* NORMAL CARDS */
 .card {
     background: rgba(255, 248, 249, 0.93);
     padding: 40px;
@@ -61,6 +63,7 @@ p {
     margin-bottom: 15px;
 }
 
+/* BUTTONS */
 button {
     border: none;
     padding: 15px 28px;
@@ -94,13 +97,12 @@ button:hover {
 }
 
 /* FLOATING HEARTS */
-
 .heart {
     position: fixed;
     animation: float 7s linear infinite;
     pointer-events: none;
     opacity: 0.65;
-    z-index: 10;
+    z-index: 20;
 }
 
 @keyframes float {
@@ -108,9 +110,11 @@ button:hover {
         transform: translateY(100vh) rotate(0deg);
         opacity: 0;
     }
+
     15% {
         opacity: 0.8;
     }
+
     100% {
         transform: translateY(-100px) rotate(360deg);
         opacity: 0;
@@ -122,77 +126,111 @@ button:hover {
         opacity: 0;
         transform: translateY(20px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-/* =====================================
-   FINAL SLIDE - SIDE BY SIDE LAYOUT
-===================================== */
+/* ==========================================
+   FINAL SCREEN - PHOTO BACKGROUND
+   PHOTO LEFT + MESSAGE RIGHT
+========================================== */
 
 #finalScreen {
-    display: none;
+    position: relative;
     min-height: 100vh;
-    padding: 20px;
     width: 100%;
+    padding: 25px;
+    overflow: hidden;
+    background: transparent;
 }
 
-#finalScreen.active {
-    display: flex;
+/* BACKGROUND PHOTO */
+#finalScreen::before {
+    content: "";
+    position: absolute;
+    inset: -20px;
+    background-image: url("WhatsApp Image 2026-11-30 at 8.06.25 PM.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(7px);
+    transform: scale(1.05);
+    z-index: 0;
 }
 
+/* SOFT PINK OVERLAY */
+#finalScreen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 225, 235, 0.58);
+    z-index: 1;
+}
+
+/* SIDE-BY-SIDE GRID */
 #finalScreen .final-layout {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
+    position: relative;
+    z-index: 2;
+
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+
+    width: 100%;
+    max-width: 1400px;
+    min-height: calc(100vh - 50px);
+
     align-items: center;
     justify-content: center;
     gap: 30px;
-    width: 100%;
-    max-width: 1450px;
+
     margin: auto;
 }
 
-/* PHOTO */
-
+/* PHOTO FRAME */
 #finalScreen .photo-container {
-    flex: 1 1 50%;
-    width: 50%;
-    max-width: 700px;
-    min-width: 0;
-    background: #fff8f9;
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+
+    background: rgba(255, 248, 249, 0.9);
     padding: 12px;
+
     border-radius: 25px;
-    box-shadow: 0 12px 35px rgba(130, 50, 75, 0.18);
+    box-shadow: 0 12px 35px rgba(130, 50, 75, 0.2);
     border: 2px solid white;
+
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
 }
 
+/* WHOLE PHOTO - NEVER CROP */
 #finalScreen .final-photo {
     display: block;
     width: 100%;
     height: auto;
-    max-height: 82vh;
+    max-height: 78vh;
+
     object-fit: contain !important;
     object-position: center;
+
     border-radius: 17px;
 }
 
-/* MESSAGE */
-
+/* MESSAGE CARD */
 #finalScreen .final-card {
-    flex: 1 1 50%;
-    width: 50%;
+    width: 100%;
     max-width: 650px;
-    min-width: 0;
-    background: rgba(255, 248, 249, 0.95);
-    padding: 35px 25px;
+    margin: auto;
+
+    background: rgba(255, 248, 249, 0.94);
+    padding: 30px 25px;
+
     border-radius: 30px;
-    box-shadow: 0 15px 40px rgba(155, 67, 100, 0.15);
+    box-shadow: 0 15px 40px rgba(155, 67, 100, 0.2);
     border: 1px solid white;
 }
 
@@ -216,31 +254,30 @@ button:hover {
     margin-top: 20px;
 }
 
-/* =====================================
-   MOBILE - STACK ONLY ON SMALL SCREENS
-===================================== */
+/* ==========================================
+   PHONE SCREEN
+========================================== */
 
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 650px) {
 
     #finalScreen {
         padding: 15px;
     }
 
     #finalScreen .final-layout {
-        flex-direction: column !important;
-        flex-wrap: wrap !important;
+        grid-template-columns: 1fr !important;
+        min-height: auto;
         gap: 20px;
     }
 
     #finalScreen .photo-container,
     #finalScreen .final-card {
         width: 100%;
-        flex: 1 1 auto;
         max-width: 650px;
     }
 
     #finalScreen .final-photo {
-        max-height: 50vh;
+        max-height: 48vh;
     }
 
     #finalScreen .final-card {
@@ -255,31 +292,6 @@ button:hover {
         font-size: 3.5rem;
     }
 }
-
-/* TABLET */
-
-@media screen and (min-width: 601px) and (max-width: 900px) {
-
-    #finalScreen .final-layout {
-        gap: 15px;
-    }
-
-    #finalScreen .final-card {
-        padding: 20px 15px;
-    }
-
-    #finalScreen .final-card h1 {
-        font-size: 2rem;
-    }
-
-    #finalScreen .final-card p {
-        font-size: 0.95rem;
-    }
-
-    #finalScreen .final-photo {
-        max-height: 75vh;
-    }
-}
 </style>
 </head>
 
@@ -292,8 +304,8 @@ function createHeart() {
     heart.className = "heart";
 
     const hearts = ["❤️", "💕", "💗", "💖", "💘"];
-    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
 
+    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
     heart.style.left = Math.random() * 100 + "vw";
     heart.style.fontSize = (15 + Math.random() * 25) + "px";
     heart.style.animationDuration = (5 + Math.random() * 5) + "s";
@@ -306,7 +318,10 @@ function createHeart() {
 setInterval(createHeart, 500);
 </script>
 
-<!-- SLIDE 1 -->
+<!-- ==========================================
+     SLIDE 1
+========================================== -->
+
 <section class="screen active" id="screen1">
 
     <div class="card">
@@ -328,7 +343,10 @@ setInterval(createHeart, 500);
 
 </section>
 
-<!-- SLIDE 2 -->
+<!-- ==========================================
+     SLIDE 2
+========================================== -->
+
 <section class="screen" id="screen2">
 
     <div class="card">
@@ -360,7 +378,10 @@ setInterval(createHeart, 500);
 
 </section>
 
-<!-- SLIDE 3 -->
+<!-- ==========================================
+     SLIDE 3
+========================================== -->
+
 <section class="screen" id="screen3">
 
     <div class="card">
@@ -387,12 +408,17 @@ setInterval(createHeart, 500);
 
 </section>
 
-<!-- SLIDE 4 - PHOTO AND MESSAGE SIDE BY SIDE -->
+<!-- ==========================================
+     SLIDE 4
+     PHOTO LEFT + MESSAGE RIGHT
+========================================== -->
+
 <section class="screen" id="finalScreen">
 
     <div class="final-layout">
 
-        <!-- PHOTO ON LEFT -->
+        <!-- COMPLETE PHOTO ON LEFT -->
+
         <div class="photo-container">
 
             <img
@@ -403,7 +429,8 @@ setInterval(createHeart, 500);
 
         </div>
 
-        <!-- APOLOGY MESSAGE ON RIGHT -->
+        <!-- MESSAGE ON RIGHT -->
+
         <div class="final-card">
 
             <div class="big-emoji">🥹💗</div>
@@ -435,6 +462,10 @@ setInterval(createHeart, 500);
     </div>
 
 </section>
+
+<!-- ==========================================
+     JAVASCRIPT
+========================================== -->
 
 <script>
 
