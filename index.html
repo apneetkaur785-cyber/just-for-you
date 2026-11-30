@@ -136,7 +136,7 @@ button:hover {
     margin-top: 18px;
 }
 
-/* Slide 1 */
+/* SLIDE 1 */
 
 #intro .card {
     background: rgba(255, 250, 248, 0.9);
@@ -155,7 +155,7 @@ button:hover {
     color: #a85e7d;
 }
 
-/* Slide 2 */
+/* SLIDE 2 */
 
 .apology-text {
     background: #fff3f6;
@@ -169,7 +169,7 @@ button:hover {
     margin: 8px 0;
 }
 
-/* Slide 3 */
+/* SLIDE 3 */
 
 .cat {
     font-size: 95px;
@@ -192,20 +192,23 @@ button:hover {
     transition: 0.3s;
 }
 
-/* Slide 4 */
+/* SLIDE 4 - FULL PHOTO WITHOUT CROPPING */
 
 .final-screen {
     position: relative;
     overflow: hidden;
+
     background-image:
         linear-gradient(
-            rgba(80, 35, 55, 0.25),
-            rgba(80, 35, 55, 0.40)
+            rgba(80, 35, 55, 0.12),
+            rgba(80, 35, 55, 0.20)
         ),
         url("WhatsApp Image 2026-11-30 at 8.06.25 PM.jpeg");
+
     background-position: center;
-    background-size: cover;
+    background-size: contain;
     background-repeat: no-repeat;
+    background-color: #f8dfe6;
 }
 
 .final-card {
@@ -246,7 +249,7 @@ button:hover {
     pointer-events: none;
 }
 
-/* Animations */
+/* ANIMATIONS */
 
 @keyframes fadeIn {
     from {
@@ -291,6 +294,8 @@ button:hover {
     }
 }
 
+/* MOBILE RESPONSIVE */
+
 @media (max-width: 480px) {
     h1 {
         font-size: 35px;
@@ -307,6 +312,14 @@ button:hover {
     button {
         padding: 14px 22px;
     }
+
+    .final-card {
+        padding: 28px 20px;
+    }
+
+    .final-card h1 {
+        font-size: 35px;
+    }
 }
 </style>
 </head>
@@ -316,6 +329,7 @@ button:hover {
 <!-- SLIDE 1: JUST FOR YOU -->
 
 <section id="intro" class="screen active">
+
     <div class="card">
 
         <div class="decorations">♡ ✧ ♡ ✧ ♡</div>
@@ -342,12 +356,14 @@ button:hover {
         </p>
 
     </div>
+
 </section>
 
 
 <!-- SLIDE 2: APOLOGY -->
 
 <section id="apology" class="screen">
+
     <div class="card">
 
         <div class="cute">🥺</div>
@@ -386,12 +402,14 @@ button:hover {
         </button>
 
     </div>
+
 </section>
 
 
 <!-- SLIDE 3: FORGIVENESS QUESTION -->
 
 <section id="question" class="screen">
+
     <div class="card">
 
         <div class="eyebrow">One little question</div>
@@ -419,6 +437,7 @@ button:hover {
         </p>
 
     </div>
+
 </section>
 
 
@@ -459,6 +478,8 @@ button:hover {
 
 <script>
 
+/* SCREEN NAVIGATION */
+
 function showScreen(screenId) {
 
     document.querySelectorAll(".screen").forEach(screen => {
@@ -474,7 +495,7 @@ function showScreen(screenId) {
 }
 
 
-// Cute messages for the "Not yet" button
+/* CUTE MESSAGES FOR "NOT YET" */
 
 const messages = [
     "A tiny kitten is asking for one more chance... 🥺🐱",
@@ -491,12 +512,17 @@ let messageIndex = 0;
 
 function nextNo() {
 
-    messageIndex = messageIndex % messages.length;
-
     document.getElementById("message").innerText =
-        messages[messageIndex];
+        messages[messageIndex % messages.length];
 
-    const cats = ["🐱", "🥺🐱", "😿", "🐈", "🐱💗", "🧸🐱"];
+    const cats = [
+        "🐱",
+        "🥺🐱",
+        "😿",
+        "🐈",
+        "🐱💗",
+        "🧸🐱"
+    ];
 
     document.getElementById("cat").innerText =
         cats[messageIndex % cats.length];
@@ -505,15 +531,17 @@ function nextNo() {
 }
 
 
-// Final screen
+/* FINAL SCREEN */
 
 function showFinal() {
+
     showScreen("final");
+
     createHearts();
 }
 
 
-// Floating hearts
+/* FLOATING HEARTS */
 
 function createHearts() {
 
@@ -525,11 +553,19 @@ function createHearts() {
 
         heart.className = "floating-heart";
 
-        const hearts = ["❤️", "💗", "💕", "💖", "💘"];
+        const hearts = [
+            "❤️",
+            "💗",
+            "💕",
+            "💖",
+            "💘"
+        ];
 
-        heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.innerText =
+            hearts[Math.floor(Math.random() * hearts.length)];
 
-        heart.style.left = Math.random() * 100 + "%";
+        heart.style.left =
+            Math.random() * 100 + "%";
 
         heart.style.animationDuration =
             (5 + Math.random() * 5) + "s";
